@@ -46,6 +46,3 @@ export function nearCampfire(player, r) {
       }
   return false;
 }
-
-  return false;
-}
