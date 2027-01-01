@@ -14,7 +14,8 @@ export const SPRAIN = {
   softBlocks: ["minecraft:hay_block", "minecraft:slime"],
 };
 
-const ages = (days, names) => Object.fromEntries(names.split(" ").map((n) => ["minecraft:" + n, days]));
+const ages = (days, names) =>
+  Object.fromEntries(names.split(" ").map((n) => ["minecraft:" + n, days]));
 
 export const FOOD = {
   roundDays: 2,
@@ -36,7 +37,6 @@ export const WEIGHT = {
     [/_(sword|pickaxe|axe|shovel|hoe|spear)$|^(bow|crossbow|trident|mace|shield|shears|fishing_rod|flint_and_steel|brush)$/, 5],
     [/(_seeds|_nugget|arrow)$|^(stick|feather|string|flint|bone_meal|redstone|glowstone_dust|gunpowder|sugar|paper)$/, 0.1],
   ],
-
   levels: [
     [2000, 3],
     [1400, 1],
@@ -68,5 +68,11 @@ export const TIRED = {
 export const STORM = {
   rollSeconds: 10,
   warnSeconds: 4,
-  chance: { copper: 0.04, iron: 0.02, golden: 0.02, chainmail: 0.01, netherite: 0.02 },
-}; //comment laterr
+  chance: {
+    copper: 0.04,
+    iron: 0.02,
+    golden: 0.02,
+    chainmail: 0.01,
+    netherite: 0.02,
+  },
+}; //comment NOT noww
