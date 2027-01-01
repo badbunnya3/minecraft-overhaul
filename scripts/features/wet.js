@@ -1,4 +1,5 @@
 import { WET } from "../config.js";
+import { requestSlow } from "../core/movement.js";
 import { setStatus } from "../core/hud.js";
 import { inWater, inRain, isOnFire, nearCampfire } from "../core/environment.js";
 
@@ -24,8 +25,8 @@ export default {
 
     let text = "";
     if (wet > 0) {
-      // Slowness I = ช้าลง 15%
-      player.addEffect("slowness", 20, { amplifier: 0, showParticles: false });
+      // Slowness I = 15% slower
+      requestSlow(player, 0);
       text = "Wet 0:" + String(Math.ceil(wet - 0.001)).padStart(2, "0");
     }
     setStatus(player, this.id, text);
