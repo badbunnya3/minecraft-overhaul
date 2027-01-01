@@ -1,4 +1,5 @@
 import { SPRAIN } from "../config.js";
+import { requestSlow } from "../core/movement.js";
 import { setStatus } from "../core/hud.js";
 
 const KEY = "sprain:time";
@@ -58,7 +59,7 @@ export default {
     let text = "";
 
     if (time > 0) {
-      player.addEffect("slowness", 20, { amplifier: SPRAIN.slowAmplifier, showParticles: false });
+      requestSlow(player, SPRAIN.slowAmplifier);
       text = "Sprain 0:" + String(Math.ceil(time - 0.001)).padStart(2, "0");
       time -= dt;
       player.setDynamicProperty(KEY, time < 0.001 ? 0 : time);
