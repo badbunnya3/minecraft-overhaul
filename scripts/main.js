@@ -3,9 +3,10 @@ import { TICK_STEP } from "./config.js";
 import { render, forget } from "./core/hud.js";
 import wet from "./features/wet.js";
 import sprain from "./features/sprain.js";
+import food from "./features/food.js";
 
 // Adding a feature: import it and add it to this list
-const features = [wet, sprain]; // this order is the on-screen order
+const features = [wet, sprain, food]; // this order is the on-screen order
 const order = features.map((f) => f.id);
 
 function safe(id, fn) {
