@@ -4,9 +4,11 @@ import { render, forget } from "./core/hud.js";
 import wet from "./features/wet.js";
 import sprain from "./features/sprain.js";
 import food from "./features/food.js";
+import weight from "./features/weight.js";
+import { applySlow } from "./core/movement.js";
 
 // Adding a feature: import it and add it to this list
-const features = [wet, sprain, food]; // this order is the on-screen order
+const features = [wet, sprain, food, weight]; // this order is the on-screen order
 const order = features.map((f) => f.id);
 
 function safe(id, fn) {
@@ -24,6 +26,7 @@ system.runInterval(() => {
     for (const f of features) if (f.tick) safe(f.id, () => f.tick(player));
     if (!slow) continue;
     for (const f of features) safe(f.id, () => f.update(player, TICK_STEP / 20));
+    safe("movement", () => applySlow(player));
     safe("hud", () => render(player, order));
   }
 }, 1);
