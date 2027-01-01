@@ -46,3 +46,33 @@ export const WEIGHT = {
     [800, 0],  // 15% slower
   ],
 };
+
+export const SOUND = {
+  // hearing range in blocks (sneaking is silent)
+  range: { walk: 8, sprint: 12, block: 16, open: 8, explosion: 48 },
+  memorySeconds: 8, // how long a mob follows a sound
+  sightRange: 16,   // stop steering once the mob can see a player this close
+  // walking speed toward a sound (blocks per tick); tune in game
+  mobs: {
+    "minecraft:zombie": 0.11,
+    "minecraft:husk": 0.11,
+    "minecraft:drowned": 0.11,
+    "minecraft:zombie_villager": 0.11,
+    "minecraft:zombie_villager_v2": 0.11,
+    "minecraft:skeleton": 0.12,
+    "minecraft:creeper": 0.12,
+    "minecraft:spider": 0.15,
+  },
+};
+
+export const TIRED = {
+  days: 3,          // full days without sleep; symptoms start on day 4
+  slowAmplifier: 0, // Slowness I = 15% slower
+};
+
+export const STORM = {
+  rollSeconds: 10,   // how often a strike is rolled
+  warnSeconds: 4,    // warning time before the strike
+  // strike chance per worn armor piece, by material (leather, diamond = 0)
+  chance: { copper: 0.04, iron: 0.02, golden: 0.02, chainmail: 0.01, netherite: 0.02 },
+};
