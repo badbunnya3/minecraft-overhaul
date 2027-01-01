@@ -14,3 +14,17 @@ export const SPRAIN = {
   jumpDamage: 1,        // 1 = half a heart
   softBlocks: ["minecraft:hay_block", "minecraft:slime"],
 };
+
+const ages = (days, names) => Object.fromEntries(names.split(" ").map((n) => ["minecraft:" + n, days]));
+
+export const FOOD = {
+  roundDays: 2,       // expiry days are rounded up to this step so food can stack
+  poisonSeconds: 8,
+  hungerSeconds: 18,
+  // shelf life in game days; food not listed here never spoils
+  shelfLife: {
+    ...ages(3, "beef porkchop chicken mutton rabbit cod salmon tropical_fish"),
+    ...ages(6, "cooked_beef cooked_porkchop cooked_chicken cooked_mutton cooked_rabbit cooked_cod cooked_salmon baked_potato mushroom_stew rabbit_stew beetroot_soup suspicious_stew"),
+    ...ages(10, "bread apple melon_slice sweet_berries glow_berries carrot potato beetroot dried_kelp cookie pumpkin_pie"),
+  },
+};
