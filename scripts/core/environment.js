@@ -1,3 +1,4 @@
+// Environment checks shared by all features
 import { world } from "@minecraft/server";
 
 const DRY_BIOMES = /desert|savanna|badlands|mesa|snowy|frozen|ice|grove|jagged/;
@@ -5,6 +6,7 @@ const DRY_BIOMES = /desert|savanna|badlands|mesa|snowy|frozen|ice|grove|jagged/;
 world.afterEvents.weatherChange.subscribe((e) => {
   if (e.dimension.includes("overworld")) {
     world.setDynamicProperty("wet:rain", e.newWeather !== "Clear");
+    world.setDynamicProperty("wet:thunder", e.newWeather === "Thunder");
   }
 });
 
@@ -25,6 +27,11 @@ export function inRain(player) {
   return !top || top.y < Math.floor(player.getHeadLocation().y);
 }
 
+// Outdoors during a thunderstorm
+export function inStorm(player) {
+  return world.getDynamicProperty("wet:thunder") === true && inRain(player);
+}
+
 export function isOnFire(player) {
   return !!player.getComponent("minecraft:onfire");
 }
@@ -37,5 +44,8 @@ export function nearCampfire(player, r) {
         const b = player.dimension.getBlock({ x: x + dx, y: y + dy, z: z + dz });
         if (b && b.typeId.endsWith("campfire") && b.permutation.getState("extinguished") === false) return true;
       }
+  return false;
+}
+
   return false;
 }
