@@ -1,15 +1,17 @@
-// ต้นแบบฟีเจอร์ใหม่: ก๊อปไฟล์นี้ เปลี่ยนชื่อ แล้วเพิ่มใน main.js
+// New feature template: copy this file, rename it, then add it in main.js
 import { setStatus } from "../core/hud.js";
 
 export default {
-  id: "example", // ห้ามซ้ำกับฟีเจอร์อื่น
+  id: "example", // must be unique across features
 
-  // เรียกทุก TICK_STEP ต่อผู้เล่น 1 คน, dt = เวลาที่ผ่านไป (วินาที)
+  // Called every TICK_STEP per player, dt = elapsed time (seconds)
   update(player, dt) {
-    setStatus(player, this.id, ""); // ใส่ข้อความเพื่อแสดงสถานะ, "" เพื่อซ่อน
+    setStatus(player, this.id, ""); // pass text to show a status, "" to hide it
   },
 
-  // เรียกเมื่อผู้เล่นตาย
+  // (optional) tick(player) {} for checks needed every tick
+
+  // Called when the player dies
   reset(player) {
     setStatus(player, this.id, "");
   },
