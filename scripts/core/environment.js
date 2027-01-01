@@ -1,4 +1,3 @@
-// ตัวเช็กสภาพแวดล้อม ใช้ร่วมกันได้ทุกฟีเจอร์
 import { world } from "@minecraft/server";
 
 const DRY_BIOMES = /desert|savanna|badlands|mesa|snowy|frozen|ice|grove|jagged/;
