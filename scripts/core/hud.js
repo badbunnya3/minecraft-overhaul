@@ -1,6 +1,6 @@
-// รวมสถานะจากทุกฟีเจอร์แล้วแสดงที่มุมขวาบน (บรรทัดละ 1 สถานะ)
-const statuses = new Map(); // playerId -> Map(featureId -> ข้อความ)
-const shown = new Set();    // playerId ที่มีข้อความค้างบนจอ
+// Collects statuses from all features and shows them top-right (one per line)
+const statuses = new Map(); // playerId -> Map(featureId -> text)
+const shown = new Set();    // playerIds with text currently on screen
 
 export function setStatus(player, id, text) {
   let list = statuses.get(player.id);
@@ -9,8 +9,9 @@ export function setStatus(player, id, text) {
   else list.delete(id);
 }
 
-export function render(player) {
-  const text = [...(statuses.get(player.id)?.values() ?? [])].join("\n");
+export function render(player, order) {
+  const list = statuses.get(player.id);
+  const text = order.map((id) => list?.get(id)).filter(Boolean).join("\n");
   if (!text && !shown.has(player.id)) return;
 
   player.onScreenDisplay.setTitle("wetui:" + text, {
