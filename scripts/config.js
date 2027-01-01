@@ -28,3 +28,21 @@ export const FOOD = {
     ...ages(10, "bread apple melon_slice sweet_berries glow_berries carrot potato beetroot dried_kelp cookie pumpkin_pie"),
   },
 };
+
+export const WEIGHT = {
+  // weight per single item; the first matching rule wins, anything else is 1
+  rules: [
+    [/(_helmet|_chestplate|_leggings|_boots|elytra|_armor)$/, 0], // armor is not counted
+    [/shulker_box$/, 200],
+    [/^(raw_)?(iron|gold|copper|netherite)_block$/, 18],
+    [/(_ore|_ingot)$|^raw_(iron|gold|copper)$|^(ancient_debris|netherite_scrap|stone|cobblestone|deepslate|cobbled_deepslate|granite|diorite|andesite|tuff|blackstone|basalt)$/, 2],
+    [/_(sword|pickaxe|axe|shovel|hoe|spear)$|^(bow|crossbow|trident|mace|shield|shears|fishing_rod|flint_and_steel|brush)$/, 5],
+    [/(_seeds|_nugget|arrow)$|^(stick|feather|string|flint|bone_meal|redstone|glowstone_dust|gunpowder|sugar|paper)$/, 0.1],
+  ],
+  // [heavier than, Slowness amplifier], heaviest first
+  levels: [
+    [2000, 3], // 60% slower
+    [1400, 1], // 30% slower
+    [800, 0],  // 15% slower
+  ],
+};
