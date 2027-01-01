@@ -2,9 +2,11 @@ import { world, system } from "@minecraft/server";
 import { TICK_STEP } from "./config.js";
 import { render, forget } from "./core/hud.js";
 import wet from "./features/wet.js";
+import sprain from "./features/sprain.js";
 
-// เพิ่มฟีเจอร์ใหม่: import แล้วใส่ในรายการนี้
-const features = [wet];
+// Adding a feature: import it and add it to this list
+const features = [wet, sprain]; // this order is the on-screen order
+const order = features.map((f) => f.id);
 
 function safe(id, fn) {
   try {
@@ -14,18 +16,22 @@ function safe(id, fn) {
   }
 }
 
+let ticks = 0;
 system.runInterval(() => {
+  const slow = ++ticks % TICK_STEP === 0;
   for (const player of world.getAllPlayers()) {
+    for (const f of features) if (f.tick) safe(f.id, () => f.tick(player));
+    if (!slow) continue;
     for (const f of features) safe(f.id, () => f.update(player, TICK_STEP / 20));
-    safe("hud", () => render(player));
+    safe("hud", () => render(player, order));
   }
-}, TICK_STEP);
+}, 1);
 
 world.afterEvents.entityDie.subscribe((e) => {
   const player = e.deadEntity;
   if (player.typeId !== "minecraft:player") return;
   for (const f of features) safe(f.id, () => f.reset(player));
-  safe("hud", () => render(player));
+  safe("hud", () => render(player, order));
 });
 
 world.afterEvents.playerLeave.subscribe((e) => forget(e.playerId));
