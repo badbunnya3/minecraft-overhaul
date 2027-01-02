@@ -61,7 +61,7 @@ system.runInterval(() => {
   }
 }, 1);
 
-function playerNoise(player, pos, range) {
+export function playerNoise(player, pos, range) {
   if (!isSilent(player)) makeNoise(player.dimension, pos, range);
 }
 
