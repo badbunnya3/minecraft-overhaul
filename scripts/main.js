@@ -8,10 +8,11 @@ import weight from "./features/weight.js";
 import sound from "./features/sound.js";
 import tired from "./features/tired.js";
 import storm from "./features/storm.js";
+import charge from "./features/charge.js";
 import { commitSlow, applyMovement, clearMovement } from "./core/movement.js";
 
 // Adding a feature: import it and add it to this list
-const features = [wet, sprain, food, weight, sound, tired, storm]; // this order is the on-screen order
+const features = [wet, sprain, food, weight, sound, tired, storm, charge]; // this order is the on-screen order
 const order = features.map((f) => f.id);
 
 function safe(id, fn) {

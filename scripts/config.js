@@ -4,6 +4,14 @@ export const MOVEMENT = {
   sprintMultiplier: 1.3, // set to 1 if sprinting while slowed is too fast in game
 };
 
+export const CHARGE = {
+  sprintSeconds: 1.2,
+  damageBonus: 0.2, // 0.2 = 20% extra
+  cooldownSeconds: 3,
+  knockback: 0.6,
+  knockbackUp: 0.15,
+};
+
 export const WET = {
   slow: 0.15, // 0.15 = 15% slower
   maxSeconds: 16,
