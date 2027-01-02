@@ -83,10 +83,11 @@ scripts/
 ├── main.js              entry point, registers and runs features
 ├── config.js            all tunable values
 ├── core/
+│   ├── calendar.js      current season
 │   ├── environment.js   water, rain, storm, fire and campfire checks
 │   ├── hud.js           status text in the action bar
 │   ├── movement.js      walking speed
-│   └── season.js        current season
+│   └── player.js        player helpers
 └── features/            one file per feature
 ```
 
@@ -103,3 +104,7 @@ Put `manifest.json` and the `scripts/` folder together at the top level of a beh
 - Crops are slowed by undoing some new growth, so a crop may visibly step back.
 - Sound attracted mobs walk in a straight line and don't path around walls.
 - Bonus damage from Sprint Attack and headshots may not credit the player with the kill.
+
+---
+
+*The season system will be added in version 0.1.1, which is still in development. Performance improvements are also included in 0.1.1.*
