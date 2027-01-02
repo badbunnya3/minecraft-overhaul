@@ -8,7 +8,7 @@ Keep an eye on your action bar above the hotbar. Active conditions like **Wet, S
 
 ## ✨ Features
 
-### 🍂 Seasons
+### 🍂 Seasons (0.1.1)
 
 Spring, Summer, Autumn, and Winter each last **16 days**. You start in Spring, and whenever the season switches, a message pops up in the middle of your screen.
 
