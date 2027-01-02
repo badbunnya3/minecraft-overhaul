@@ -103,7 +103,7 @@ Sneakwalking is silent. Use that info wisely 👀
 - Chop a log with an axe **4 times** to bring down all connected logs above it, up to 64 logs.
 - Your axe loses durability for every log that falls.
 - Sneak while chopping if you only want to break one log at a time.
-- Trees need natural leaves to count. Stripped logs and player-placed leaves don't count.
+- Trees need natural leaves to count. Stripped logs and player placed leaves don't count.
 
 ## ⚙️ How It Works
 
