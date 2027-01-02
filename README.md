@@ -1,7 +1,5 @@
 # 🔥 MinecraftOverhaul 1.0.0
 
-**IT'S OUT! 🎉** MinecraftOverhaul 1.0.0 is finally here!
-
 Survival in Bedrock just got tougher and way more realistic. The world reacts to what you do, so every fall, thunderstorm, and sleepless night actually matters. Good luck out there 💀
 
 > **✅ Version 1.0.0 — Released!**  
