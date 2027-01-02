@@ -1,14 +1,17 @@
-# 🔥 MinecraftOverhaul
+# 🔥 MinecraftOverhaul 1.0.0
+
+**IT'S OUT! 🎉** MinecraftOverhaul 1.0.0 is finally here!
 
 Survival in Bedrock just got tougher and way more realistic. The world reacts to what you do, so every fall, thunderstorm, and sleepless night actually matters. Good luck out there 💀
 
-> **🚧 Work in progress!** Features and balancing may change. Made for Minecraft Bedrock 26.10+
+> **✅ Version 1.0.0 — Released!**  
+> The full feature system is now complete, most bugs have been fixed, and performance has been improved. Made for Minecraft Bedrock 26.10+.
 
 Keep an eye on your action bar above the hotbar. Active conditions like **Wet, Sprain, and Tired** show up there.
 
 ## ✨ Features
 
-### 🍂 Seasons (0.1.1)
+### 🍂 Seasons
 
 Spring, Summer, Autumn, and Winter each last **16 days**. You start in Spring, and whenever the season switches, a message pops up in the middle of your screen.
 
@@ -40,7 +43,7 @@ Spring, Summer, Autumn, and Winter each last **16 days**. You start in Spring, a
 ### 🍞 Food Spoilage
 
 - Food gets an expiry day in its description when it enters your inventory or when you open the container it's in.
-- Here's how long food lasts before seasonal changes:
+- Here's how long food lasts before seasonal changes.
   - **3 days:** Raw meat and fish
   - **6 days:** Cooked food and stews
   - **10 days:** Bread, fruit, and vegetables
@@ -103,7 +106,14 @@ Sneakwalking is silent. Use that info wisely 👀
 - Chop a log with an axe **4 times** to bring down all connected logs above it, up to 64 logs.
 - Your axe loses durability for every log that falls.
 - Sneak while chopping if you only want to break one log at a time.
-- Trees need natural leaves to count. Stripped logs and player placed leaves don't count.
+- Trees need natural leaves to count. Stripped logs and player-placed leaves don't count.
+
+## 🛠️ What's New in 1.0.0?
+
+- **Full release!** All listed gameplay systems are now complete and available.
+- **Season system complete.** All four seasons are live, with their own weather, drying speeds, food shelf life, and crop growth rates.
+- **Bug fixes.** Most bugs have been fixed.
+- **Performance improvements.** The improvements are now included in the 1.0.0 release.
 
 ## ⚙️ How It Works
 
@@ -140,6 +150,8 @@ Wanna add something?
 
 ## ⚠️ Known Limitations
 
+Even with most bugs fixed in 1.0.0, a few limitations are still worth knowing.
+
 - **Weather:** The addon controls the weather and turns off the vanilla weather cycle. This stays that way even after you remove the addon. Run `/gamerule doweathercycle true` to turn the vanilla cycle back on.
 - **Crop growth:** Slower growth works by undoing some newly grown stages, so you might actually see a crop step back a stage.
 - **Mob movement:** Mobs attracted by sound walk in a straight line. They won't path around walls.
@@ -147,4 +159,4 @@ Wanna add something?
 
 ---
 
-*🌸 The season system is planned for version **0.1.1**, which is still in development. Performance improvements are also coming in 0.1.1. (its out now)*
+**🔥 MinecraftOverhaul 1.0.0 is live!** Full systems, improved performance, and most bugs squashed. Survival just got a whole lot more intense.
