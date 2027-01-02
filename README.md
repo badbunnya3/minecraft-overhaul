@@ -2,7 +2,7 @@
 
 Minecraft Overhaul makes survival in Bedrock tougher and more realistic. The world reacts to what you do, so every fall, storm and sleepless night matters.
 
-> **Work in progress.** Features and balance may change. Made for Minecraft Bedrock 26.0+ (mobile and Windows).
+> **Work in progress.** Features and balance may change. Made for Minecraft Bedrock 26.0+
 
 Active conditions (Wet, Sprain, Tired) appear in the action bar above the hotbar.
 
@@ -24,13 +24,13 @@ Active conditions (Wet, Sprain, Tired) appear in the action bar above the hotbar
 - Eating expired food gives Poison (8s) and Hunger (18s). Golden apples, golden carrots and honey never spoil.
 
 ### Item Weight
-- Everything in your inventory and off-hand has a hidden weight. Armor and Elytra don't count.
+- Everything in your inventory and offhand has a hidden weight. Armor and Elytra don't count.
 - Above 800, 1400 and 2000 you walk 15%, 30% and 60% slower.
 
 ### Sound Attraction
 - Zombies, husks, drowned, zombie villagers, skeletons, spiders and creepers walk toward noises.
 - Hearing range in blocks: walking 8, sprinting 12, mining or building 16, opening doors or containers 8, felling a tree 24, explosions 48.
-- Sneak-walking is silent.
+- Sneakwalking is silent.
 
 ### Sleep Deprivation
 - After 3 days without sleep you become **Tired** and walk 15% slower.
@@ -38,7 +38,7 @@ Active conditions (Wet, Sprain, Tired) appear in the action bar above the hotbar
 
 ### Dangerous Storms
 - Wearing metal armor outdoors in a thunderstorm can attract lightning. Copper is the riskiest.
-- You get a 4-second warning. Take cover or remove the armor to avoid the strike.
+- You get a 4second warning. Take cover or remove the armor to avoid the strike.
 - Fire caused by the strike is put out.
 
 ### Sprint Attack
@@ -53,7 +53,7 @@ Active conditions (Wet, Sprain, Tired) appear in the action bar above the hotbar
 ### Tree Felling
 - Chop a log with an axe 4 times to bring down all connected logs above it (up to 64).
 - The axe loses durability for each log.
-- Sneak to chop one log at a time. Trees need natural leaves, so stripped logs and player-placed leaves don't count.
+- Sneak to chop one log at a time. Trees need natural leaves, so stripped logs and player placed leaves don't count.
 
 ## ⚙️ How it works
 
