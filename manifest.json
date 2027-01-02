@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Minecraft Overhaul",
+    "name": "MinecraftOverhaul",
     "description": "A realism overhaul that keeps the vanilla Minecraft feel. Get soaked, sprain your ankle, watch food spoil and feel the weight you carry. Stay quiet, get some sleep, and take cover from storms.\n\nVersion: 0.1.0 Beta\nSupports: Bedrock 26.10+\nGitHub: https://github.com/badbunnya3/minecraft-overhaul",
     "uuid": "aa7a4326-cfd4-4073-a677-7c972205453f",
     "version": [
