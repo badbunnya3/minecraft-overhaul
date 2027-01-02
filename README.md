@@ -1,110 +1,150 @@
 # 🔥 MinecraftOverhaul
 
-Minecraft Overhaul makes survival in Bedrock tougher and more realistic. The world reacts to what you do, so every fall, storm and sleepless night matters.
+Survival in Bedrock just got tougher and way more realistic. The world reacts to what you do, so every fall, thunderstorm, and sleepless night actually matters. Good luck out there 💀
 
-> **Work in progress.** Features and balance may change. Made for Minecraft Bedrock 26.10+
+> **🚧 Work in progress!** Features and balancing may change. Made for Minecraft Bedrock 26.10+
 
-Active conditions (Wet, Sprain, Tired) appear in the action bar above the hotbar.
+Keep an eye on your action bar above the hotbar. Active conditions like **Wet, Sprain, and Tired** show up there.
 
-## Features
+## ✨ Features
 
-### Seasons
-Spring, Summer, Autumn and Winter last 16 days each, starting with Spring. A message appears in the middle of the screen when the season changes.
+### 🍂 Seasons
 
-| | Spring | Summer | Autumn | Winter |
+Spring, Summer, Autumn, and Winter each last **16 days**. You start in Spring, and whenever the season switches, a message pops up in the middle of your screen.
+
+| | 🌸 Spring | ☀️ Summer | 🍂 Autumn | ❄️ Winter |
 |---|---|---|---|---|
-| Rain chance per day | 25% | 8% | 15% | 12% |
-| Chance rain is a thunderstorm | 25% | 70% | 10% | 0% |
+| Daily rain chance | 25% | 8% | 15% | 12% |
+| Chance of thunder if it rains | 25% | 70% | 10% | 0% |
 | Drying speed | Normal | 1.5x | Normal | 0.5x |
 | Food shelf life | Normal | 0.75x | Normal | 1.5x |
 | Crop growth | Faster | Normal | Slower | Very slow |
 
-- Rain lasts 3 to 8 minutes.
-- Food keeps the expiry day it already has. The season only affects newly stamped food.
-- Crop effects apply to wheat, carrots, potatoes and beetroot near players. Bone meal works as usual.
+- Rain lasts **3–8 minutes**.
+- Food keeps its original expiry day. Season changes only affect newly stamped food.
+- Crop growth changes apply to wheat, carrots, potatoes, and beetroot near players. Bone meal still works like usual.
 
-### Wet
-- Touching water or standing in rain makes you wet. The timer grows the longer you stay, up to 16 seconds, then counts down once you get out or find cover.
-- Wet players walk 15% slower on land.
-- A lit campfire within 3 blocks dries you twice as fast. Catching fire dries you instantly.
+### 💧 Wet
+
+- Touch water or stand in the rain and you'll get **Wet**. The longer you stay wet, the longer the timer gets, up to 16 seconds. Once you get out of the water or find cover from the rain, it starts counting down.
+- Walking on land while wet? You're **15% slower**.
+- A lit campfire within 3 blocks dries you twice as fast. If you catch fire, you dry instantly. Wild, but hey, Minecraft logic.
 - You dry faster in Summer and slower in Winter.
 
-### Sprained Ankle
-- Falling 9 or more blocks slows you by 60% for 32 seconds. Falling again restarts the timer.
-- Each jump costs half a heart, but it never drops you below half a heart.
-- Water, hay bales, slime blocks and Slow Falling prevent it. Feather Falling does not.
+### 🦶 Sprained Ankle
 
-### Food Spoilage
-- Food gets an expiry day in its description when it enters your inventory, or when you open the container holding it.
-- Raw meat and fish last 3 days, cooked food and stews 6, and bread, fruit and vegetables 10. Expiry days are rounded up to even numbers so food can stack.
-- The season changes how long newly obtained food lasts.
-- Eating expired food gives Poison (8s) and Hunger (18s). Golden apples, golden carrots and honey never spoil.
+- Fall **9 blocks or more** and you'll get a sprained ankle, slowing you down by 60% for 32 seconds. Fall again and the timer resets.
+- Every jump costs half a heart. It won't drop your health below half a heart, though.
+- Water, hay bales, slime blocks, and Slow Falling can prevent a sprain. Feather Falling won't save you from this one.
 
-### Item Weight
+### 🍞 Food Spoilage
+
+- Food gets an expiry day in its description when it enters your inventory or when you open the container it's in.
+- Here's how long food lasts before seasonal changes:
+  - **3 days:** Raw meat and fish
+  - **6 days:** Cooked food and stews
+  - **10 days:** Bread, fruit, and vegetables
+- Expiry days get rounded up to even numbers so food can stack.
+- The season affects how long newly obtained food lasts.
+- Eat expired food and you'll get **Poison (8s)** and **Hunger (18s)**. Probably worth checking that date first 💀
+- Golden apples, golden carrots, and honey never spoil.
+
+### 🎒 Item Weight
+
 - Everything in your inventory and offhand has a hidden weight. Armor and Elytra don't count.
-- Above 800, 1400 and 2000 you walk 15%, 30% and 60% slower.
+- The more you carry, the slower you walk.
 
-### Sound Attraction
-- Zombies, husks, drowned, zombie villagers, skeletons, spiders and creepers walk toward noises.
-- Hearing range in blocks: walking 8, sprinting 12, mining or building 16, opening doors or containers 8, felling a tree 24, explosions 48.
-- Sneakwalking is silent.
+| Total weight | Walking slowdown |
+|---|---|
+| Above 800 | 15% |
+| Above 1400 | 30% |
+| Above 2000 | 60% |
 
-### Sleep Deprivation
-- After 3 days without sleep you become **Tired** and walk 15% slower.
-- Only sleeping through to the next day cures it.
+### 🔊 Sound Attraction
 
-### Dangerous Storms
-- Wearing metal armor outdoors in a thunderstorm can attract lightning. Copper is the riskiest.
-- You get a 4 second warning. Take cover or remove the armor to avoid the strike.
-- Fire caused by the strike is put out.
+Zombies, husks, drowned, zombie villagers, skeletons, spiders, and creepers can hear you and walk toward the noise you make.
 
-### Sprint Attack
-- A melee or mace hit after sprinting for 1.2 seconds deals 20% more damage and knocks the target back.
-- 3 second cooldown. It doesn't work with a sprained ankle.
+| Action | Hearing range |
+|---|---|
+| Walking | 8 blocks |
+| Sprinting | 12 blocks |
+| Mining or building | 16 blocks |
+| Opening doors or containers | 8 blocks |
+| Felling a tree | 24 blocks |
+| Explosions | 48 blocks |
 
-### Weak Spots
-- Arrow and thrown trident headshots on humanoids deal 50% more damage, with a sound cue for the shooter.
-- Players hit in the legs walk 30% slower for 4 seconds.
+Sneakwalking is silent. Use that info wisely 👀
+
+### 😴 Sleep Deprivation
+
+- Go **3 days without sleep** and you'll become **Tired**, walking 15% slower.
+- The only way to get rid of it is to sleep through to the next day. Time to find a bed.
+
+### ⛈️ Dangerous Storms
+
+- Wearing metal armor outdoors during a thunderstorm can attract lightning. Copper armor is the riskiest.
+- You'll get a **4-second warning**. Find cover or take off your armor before the strike hits.
+- Any fire caused by the strike gets put out.
+
+### ⚔️ Sprint Attack
+
+- Sprint for at least **1.2 seconds**, then land a melee or mace hit to deal 20% extra damage and knock the target back.
+- There's a 3-second cooldown.
+- It won't work while you have a sprained ankle.
+
+### 🎯 Weak Spots
+
+- Arrow and thrown trident headshots on humanoids deal 50% extra damage. You'll also hear a sound cue when you land one.
+- If a player's legs get hit, they walk 30% slower for 4 seconds.
 - Mobs can hit your weak spots too. Blocking with a shield prevents the effect.
 
-### Tree Felling
-- Chop a log with an axe 4 times to bring down all connected logs above it (up to 64).
-- The axe loses durability for each log.
-- Sneak to chop one log at a time. Trees need natural leaves, so stripped logs and player placed leaves don't count.
+### 🌲 Tree Felling
 
-## ⚙️ How it works
+- Chop a log with an axe **4 times** to bring down all connected logs above it, up to 64 logs.
+- Your axe loses durability for every log that falls.
+- Sneak while chopping if you only want to break one log at a time.
+- Trees need natural leaves to count. Stripped logs and player-placed leaves don't count.
 
-The addon runs on the Bedrock Script API (`@minecraft/server`). `main.js` loops over every player: some checks run every tick, and feature timers update every 4 ticks.
+## ⚙️ How It Works
 
-Slowness from different features does **not** stack. Only the strongest one applies. It is set through the movement component instead of the Slowness effect, and it doesn't apply in water.
+The addon runs on the Bedrock Script API (`@minecraft/server`).
 
-```
+`main.js` loops through every player. Some checks run every tick, while feature timers update every 4 ticks.
+
+Slowness from different features **doesn't stack**. Only the strongest slowdown applies. It's handled through the movement component instead of the Slowness effect, and it doesn't apply in water.
+
+```text
 scripts/
-├── main.js              entry point, registers and runs features
-├── config.js            all tunable values
+├── main.js              Entry point, registers and runs features
+├── config.js            All tunable values
 ├── core/
-│   ├── calendar.js      current season
-│   ├── environment.js   water, rain, storm, fire and campfire checks
-│   ├── hud.js           status text in the action bar
-│   ├── movement.js      walking speed
-│   └── player.js        player helpers
-└── features/            one file per feature
+│   ├── calendar.js      Tracks the current season
+│   ├── environment.js   Checks water, rain, storms, fire and campfires
+│   ├── hud.js           Shows status text in the action bar
+│   ├── movement.js      Handles walking speed
+│   └── player.js        Player helper functions
+└── features/            One file per feature
 ```
 
-### Adding a feature
-1. Copy `features/_template.js` and give it a unique `id`.
+### Adding Your Own Feature
+
+Wanna add something?
+
+1. Copy `features/_template.js` and give your feature a unique `id`.
 2. Import it in `main.js` and add it to the `features` list.
 
-## Installation
+## 📦 Installation
 
-Put `manifest.json` and the `scripts/` folder together at the top level of a behavior pack, then enable the pack in your world settings.
+1. Put `manifest.json` and the `scripts/` folder at the top level of your behavior pack.
+2. Open your world settings and enable the pack.
 
-## Known limitations
-- The addon controls the weather and turns off the vanilla weather cycle. This stays in the world after removing the addon. Run `/gamerule doweathercycle true` to restore it.
-- Crops are slowed by undoing some new growth, so a crop may visibly step back.
-- Sound attracted mobs walk in a straight line and don't path around walls.
-- Bonus damage from Sprint Attack and headshots may not credit the player with the kill.
+## ⚠️ Known Limitations
+
+- **Weather:** The addon controls the weather and turns off the vanilla weather cycle. This stays that way even after you remove the addon. Run `/gamerule doweathercycle true` to turn the vanilla cycle back on.
+- **Crop growth:** Slower growth works by undoing some newly grown stages, so you might actually see a crop step back a stage.
+- **Mob movement:** Mobs attracted by sound walk in a straight line. They won't path around walls.
+- **Kill credit:** Bonus damage from Sprint Attack and headshots might not give the player credit for the kill.
 
 ---
 
-*The season system will be added in version 0.1.1, which is still in development. Performance improvements are also included in 0.1.1.*
+*🌸 The season system is planned for version **0.1.1**, which is still in development. Performance improvements are also coming in 0.1.1.*
