@@ -59,7 +59,7 @@ export default {
     let text = "";
 
     if (time > 0) {
-      requestSlow(player, SPRAIN.slowAmplifier);
+      requestSlow(player, SPRAIN.slow);
       text = "Sprain 0:" + String(Math.ceil(time - 0.001)).padStart(2, "0");
       time -= dt;
       player.setDynamicProperty(KEY, time < 0.001 ? 0 : time);

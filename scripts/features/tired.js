@@ -36,7 +36,7 @@ export default {
     checkSleep(player);
 
     const tired = now - player.getDynamicProperty(KEY) >= TIRED.days * DAY;
-    if (tired) requestSlow(player, TIRED.slowAmplifier);
+    if (tired) requestSlow(player, TIRED.slow);
     setStatus(player, this.id, tired ? "Tired" : "");
   },
 

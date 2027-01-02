@@ -25,8 +25,7 @@ export default {
 
     let text = "";
     if (wet > 0) {
-      // Slowness I = 15% slower
-      requestSlow(player, 0);
+      requestSlow(player, WET.slow);
       text = "Wet 0:" + String(Math.ceil(wet - 0.001)).padStart(2, "0");
     }
     setStatus(player, this.id, text);

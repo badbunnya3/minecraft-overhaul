@@ -8,7 +8,7 @@ import weight from "./features/weight.js";
 import sound from "./features/sound.js";
 import tired from "./features/tired.js";
 import storm from "./features/storm.js";
-import { applySlow } from "./core/movement.js";
+import { commitSlow, applyMovement, clearMovement } from "./core/movement.js";
 
 // Adding a feature: import it and add it to this list
 const features = [wet, sprain, food, weight, sound, tired, storm]; // this order is the on-screen order
@@ -27,9 +27,15 @@ system.runInterval(() => {
   const slow = ++ticks % TICK_STEP === 0;
   for (const player of world.getAllPlayers()) {
     for (const f of features) if (f.tick) safe(f.id, () => f.tick(player));
-    if (!slow) continue;
+    if (!slow) {
+      safe("movement", () => applyMovement(player));
+      continue;
+    }
     for (const f of features) safe(f.id, () => f.update(player, TICK_STEP / 20));
-    safe("movement", () => applySlow(player));
+    safe("movement", () => {
+      commitSlow(player);
+      applyMovement(player);
+    });
     safe("hud", () => render(player, order));
   }
 }, 1);
@@ -38,7 +44,11 @@ world.afterEvents.entityDie.subscribe((e) => {
   const player = e.deadEntity;
   if (player.typeId !== "minecraft:player") return;
   for (const f of features) safe(f.id, () => f.reset(player));
+  clearMovement(player.id);
   safe("hud", () => render(player, order));
 });
 
-world.afterEvents.playerLeave.subscribe((e) => forget(e.playerId));
+world.afterEvents.playerLeave.subscribe((e) => {
+  forget(e.playerId);
+  clearMovement(e.playerId);
+});

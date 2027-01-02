@@ -1,6 +1,11 @@
 export const TICK_STEP = 4;
 
+export const MOVEMENT = {
+  sprintMultiplier: 1.3, // set to 1 if sprinting while slowed is too fast in game
+};
+
 export const WET = {
+  slow: 0.15, // 0.15 = 15% slower
   maxSeconds: 16,
   campfireRange: 3,
   campfireDrySpeed: 2,
@@ -9,7 +14,7 @@ export const WET = {
 export const SPRAIN = {
   fallBlocks: 9,
   seconds: 32,
-  slowAmplifier: 3,
+  slow: 0.6,
   jumpDamage: 1,
   softBlocks: ["minecraft:hay_block", "minecraft:slime"],
 };
@@ -38,9 +43,9 @@ export const WEIGHT = {
     [/(_seeds|_nugget|arrow)$|^(stick|feather|string|flint|bone_meal|redstone|glowstone_dust|gunpowder|sugar|paper)$/, 0.1],
   ],
   levels: [
-    [2000, 3],
-    [1400, 1],
-    [800, 0],
+    [2000, 0.6],
+    [1400, 0.3],
+    [800, 0.15],
   ],
 };
 
@@ -62,7 +67,7 @@ export const SOUND = {
 
 export const TIRED = {
   days: 3,
-  slowAmplifier: 0,
+  slow: 0.15,
 };
 
 export const STORM = {
