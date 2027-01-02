@@ -83,13 +83,13 @@ Sneakwalking is silent. Use that info wisely 👀
 ### ⛈️ Dangerous Storms
 
 - Wearing metal armor outdoors during a thunderstorm can attract lightning. Copper armor is the riskiest.
-- You'll get a **4-second warning**. Find cover or take off your armor before the strike hits.
+- You'll get a **4 second warning**. Find cover or take off your armor before the strike hits.
 - Any fire caused by the strike gets put out.
 
 ### ⚔️ Sprint Attack
 
 - Sprint for at least **1.2 seconds**, then land a melee or mace hit to deal 20% extra damage and knock the target back.
-- There's a 3-second cooldown.
+- There's a 3 second cooldown.
 - It won't work while you have a sprained ankle.
 
 ### 🎯 Weak Spots
