@@ -30,6 +30,24 @@ export const TREE = {
   resetSeconds: 10, // chop progress is lost after this long
 };
 
+export const SEASON = {
+  days: 16, // length of each season
+  rainMinutes: [3, 8],
+  titleColor: { spring: "§a", summer: "§e", autumn: "§6", winter: "§b" },
+  // food: shelf life multiplier, dry: drying speed, rain: chance per day,
+  // thunder: chance that the rain is a storm,
+  // boost / stall: crop growth chance (extra stage / growth undone)
+  list: {
+    spring: { food: 1, dry: 1, rain: 0.25, thunder: 0.25, boost: 0.03, stall: 0 },
+    summer: { food: 0.75, dry: 1.5, rain: 0.08, thunder: 0.7, boost: 0, stall: 0 },
+    autumn: { food: 1, dry: 1, rain: 0.15, thunder: 0.1, boost: 0, stall: 0.4 },
+    winter: { food: 1.5, dry: 0.5, rain: 0.12, thunder: 0, boost: 0, stall: 0.8 },
+  },
+  crops: ["minecraft:wheat", "minecraft:carrots", "minecraft:potatoes", "minecraft:beetroot"],
+  cropScanSeconds: 10,
+  cropRadius: 12,
+};
+
 export const WET = {
   slow: 0.15, // 0.15 = 15% slower
   maxSeconds: 16,

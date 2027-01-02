@@ -1,4 +1,5 @@
 import { WET } from "../config.js";
+import { season } from "../core/season.js";
 import { requestSlow } from "../core/movement.js";
 import { setStatus } from "../core/hud.js";
 import { inWater, inRain, isOnFire, nearCampfire } from "../core/environment.js";
@@ -17,7 +18,8 @@ export default {
     } else if (inWater(player) || inRain(player)) {
       wet = wet <= 0 ? 1 : Math.min(WET.maxSeconds, wet + dt);
     } else if (wet > 0) {
-      wet -= nearCampfire(player, WET.campfireRange) ? dt * WET.campfireDrySpeed : dt;
+      const speed = season().dry * (nearCampfire(player, WET.campfireRange) ? WET.campfireDrySpeed : 1);
+      wet -= dt * speed;
       if (wet < 0.001) wet = 0;
     }
 

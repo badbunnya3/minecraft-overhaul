@@ -1,5 +1,6 @@
 import { world } from "@minecraft/server";
 import { FOOD } from "../config.js";
+import { season } from "../core/season.js";
 
 const TAG = /Expires: Day (\d+)/;
 const SCAN_EVERY = 5; // scan inventory every 5 updates (1s)
@@ -36,7 +37,7 @@ function stamp(container) {
     if (!item) continue;
     const life = FOOD.shelfLife[item.typeId];
     if (!life || expiryOf(item) !== undefined) continue;
-    const day = Math.ceil((today + life) / FOOD.roundDays) * FOOD.roundDays;
+    const day = Math.ceil((today + life * season().food) / FOOD.roundDays) * FOOD.roundDays;
     item.setLore([...item.getLore(), `§7Expires: Day ${day}`]);
     container.setItem(i, item);
     merge(container, i);
