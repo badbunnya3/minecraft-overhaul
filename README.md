@@ -2,7 +2,7 @@
 
 Minecraft Overhaul makes survival in Bedrock tougher and more realistic. The world reacts to what you do, so every fall, storm and sleepless night matters.
 
-> **Work in progress.** Features and balance may change. Made for Minecraft Bedrock 26.0+
+> **Work in progress.** Features and balance may change. Made for Minecraft Bedrock 26.10+
 
 Active conditions (Wet, Sprain, Tired) appear in the action bar above the hotbar.
 
@@ -78,7 +78,7 @@ scripts/
 
 ## Installation
 
-The scripts go inside a behavior pack. Its `manifest.json` needs a script module with `scripts/main.js` as the entry and a dependency on `@minecraft/server`.
+The scripts go inside a behavior pack. Its `manifest.json` needs a script module with `scripts/main.js` as the entry and a dependency on `@minecraft/server`
 
 ## Known limitations
 - Rain and thunder are detected from weather changes, so weather already active when the addon is first loaded is missed until it changes.
