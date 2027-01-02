@@ -82,5 +82,5 @@ The scripts go inside a behavior pack. Its `manifest.json` needs a script module
 
 ## Known limitations
 - Rain and thunder are detected from weather changes, so weather already active when the addon is first loaded is missed until it changes.
-- Sound-attracted mobs walk in a straight line and don't path around walls.
+- Sound attracted mobs walk in a straight line and don't path around walls.
 - Bonus damage from Sprint Attack and headshots may not credit the player with the kill.
