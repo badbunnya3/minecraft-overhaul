@@ -12,6 +12,18 @@ export const CHARGE = {
   knockbackUp: 0.15,
 };
 
+export const HEADSHOT = {
+  damageBonus: 0.5, // 0.5 = 50% extra
+  headBelowEye: 0.2, // head starts this far below eye level (blocks)
+  legRatio: 0.45, // legs are below this fraction of eye height
+  legSlow: 0.3, // players only
+  legSeconds: 4,
+  projectiles: ["minecraft:arrow", "minecraft:thrown_trident"],
+  targets: "player zombie husk drowned zombie_villager zombie_villager_v2 skeleton stray bogged wither_skeleton villager villager_v2 pillager vindicator evocation_illager witch piglin piglin_brute zombie_pigman enderman creeper"
+    .split(" ")
+    .map((n) => "minecraft:" + n),
+};
+
 export const WET = {
   slow: 0.15, // 0.15 = 15% slower
   maxSeconds: 16,
