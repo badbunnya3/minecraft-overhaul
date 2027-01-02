@@ -1,0 +1,43 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Minecraft Overhaul",
+    "description": "A realism overhaul that keeps the vanilla Minecraft feel. Get soaked, sprain your ankle, watch food spoil and feel the weight you carry. Stay quiet, get some sleep, and take cover from storms.\n\nVersion: 0.1.0 Beta\nSupports: Bedrock 26.10+\nGitHub: https://github.com/badbunnya3/minecraft-overhaul",
+    "uuid": "aa7a4326-cfd4-4073-a677-7c972205453f",
+    "version": [
+      0,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      10
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "89884be6-894f-4a99-8d44-65923cda143a",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.4.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "badbunnya3"
+    ],
+    "url": "https://github.com/badbunnya3/minecraft-overhaul"
+  }
+}
