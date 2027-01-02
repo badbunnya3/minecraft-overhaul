@@ -8,10 +8,26 @@ Active conditions (Wet, Sprain, Tired) appear in the action bar above the hotbar
 
 ## Features
 
+### Seasons
+Spring, Summer, Autumn and Winter last 16 days each, starting with Spring. A message appears in the middle of the screen when the season changes.
+
+| | Spring | Summer | Autumn | Winter |
+|---|---|---|---|---|
+| Rain chance per day | 25% | 8% | 15% | 12% |
+| Chance rain is a thunderstorm | 25% | 70% | 10% | 0% |
+| Drying speed | Normal | 1.5x | Normal | 0.5x |
+| Food shelf life | Normal | 0.75x | Normal | 1.5x |
+| Crop growth | Faster | Normal | Slower | Very slow |
+
+- Rain lasts 3 to 8 minutes.
+- Food keeps the expiry day it already has. The season only affects newly stamped food.
+- Crop effects apply to wheat, carrots, potatoes and beetroot near players. Bone meal works as usual.
+
 ### Wet
 - Touching water or standing in rain makes you wet. The timer grows the longer you stay, up to 16 seconds, then counts down once you get out or find cover.
 - Wet players walk 15% slower on land.
 - A lit campfire within 3 blocks dries you twice as fast. Catching fire dries you instantly.
+- You dry faster in Summer and slower in Winter.
 
 ### Sprained Ankle
 - Falling 9 or more blocks slows you by 60% for 32 seconds. Falling again restarts the timer.
@@ -21,6 +37,7 @@ Active conditions (Wet, Sprain, Tired) appear in the action bar above the hotbar
 ### Food Spoilage
 - Food gets an expiry day in its description when it enters your inventory, or when you open the container holding it.
 - Raw meat and fish last 3 days, cooked food and stews 6, and bread, fruit and vegetables 10. Expiry days are rounded up to even numbers so food can stack.
+- The season changes how long newly obtained food lasts.
 - Eating expired food gives Poison (8s) and Hunger (18s). Golden apples, golden carrots and honey never spoil.
 
 ### Item Weight
@@ -38,12 +55,12 @@ Active conditions (Wet, Sprain, Tired) appear in the action bar above the hotbar
 
 ### Dangerous Storms
 - Wearing metal armor outdoors in a thunderstorm can attract lightning. Copper is the riskiest.
-- You get a 4second warning. Take cover or remove the armor to avoid the strike.
+- You get a 4 second warning. Take cover or remove the armor to avoid the strike.
 - Fire caused by the strike is put out.
 
 ### Sprint Attack
 - A melee or mace hit after sprinting for 1.2 seconds deals 20% more damage and knocks the target back.
-- 3-second cooldown. It doesn't work with a sprained ankle.
+- 3 second cooldown. It doesn't work with a sprained ankle.
 
 ### Weak Spots
 - Arrow and thrown trident headshots on humanoids deal 50% more damage, with a sound cue for the shooter.
@@ -68,7 +85,8 @@ scripts/
 ├── core/
 │   ├── environment.js   water, rain, storm, fire and campfire checks
 │   ├── hud.js           status text in the action bar
-│   └── movement.js      walking speed
+│   ├── movement.js      walking speed
+│   └── season.js        current season
 └── features/            one file per feature
 ```
 
@@ -78,9 +96,10 @@ scripts/
 
 ## Installation
 
-The scripts go inside a behavior pack. Its `manifest.json` needs a script module with `scripts/main.js` as the entry and a dependency on `@minecraft/server`
+Put `manifest.json` and the `scripts/` folder together at the top level of a behavior pack, then enable the pack in your world settings.
 
 ## Known limitations
-- Rain and thunder are detected from weather changes, so weather already active when the addon is first loaded is missed until it changes.
+- The addon controls the weather and turns off the vanilla weather cycle. This stays in the world after removing the addon. Run `/gamerule doweathercycle true` to restore it.
+- Crops are slowed by undoing some new growth, so a crop may visibly step back.
 - Sound attracted mobs walk in a straight line and don't path around walls.
 - Bonus damage from Sprint Attack and headshots may not credit the player with the kill.
