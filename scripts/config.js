@@ -24,6 +24,12 @@ export const HEADSHOT = {
     .map((n) => "minecraft:" + n),
 };
 
+export const TREE = {
+  chops: 4, // breaks needed to fell a tree (about 4x the time)
+  maxLogs: 64,
+  resetSeconds: 10, // chop progress is lost after this long
+};
+
 export const WET = {
   slow: 0.15, // 0.15 = 15% slower
   maxSeconds: 16,
@@ -70,7 +76,7 @@ export const WEIGHT = {
 };
 
 export const SOUND = {
-  range: { walk: 8, sprint: 12, block: 16, open: 8, explosion: 48 },
+  range: { walk: 8, sprint: 12, block: 16, open: 8, explosion: 48, treeFall: 24 },
   memorySeconds: 8,
   sightRange: 16,
   mobs: {
