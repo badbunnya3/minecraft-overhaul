@@ -147,4 +147,4 @@ Wanna add something?
 
 ---
 
-*🌸 The season system is planned for version **0.1.1**, which is still in development. Performance improvements are also coming in 0.1.1.*
+*🌸 The season system is planned for version **0.1.1**, which is still in development. Performance improvements are also coming in 0.1.1. (its out now)*
