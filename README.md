@@ -78,7 +78,7 @@ scripts/
 
 ## Installation
 
-The scripts go inside a behavior pack. Its `manifest.json` needs a script module with `scripts/main.js` as the entry and a dependency on `@minecraft/server`.
+The scripts go inside a behavior pack. Its `manifest.json` needs a script module with `scripts/main.js` as the entry and a dependency on `@minecraft/server`
 
 ## Known limitations
 - Rain and thunder are detected from weather changes, so weather already active when the addon is first loaded is missed until it changes.
