@@ -47,9 +47,11 @@ export default {
     if (s.sprint >= Math.round(CHARGE.sprintSeconds * 20)) s.readyUntil = system.currentTick + GRACE;
   },
 
-  update() {},
-
   reset(player) {
     state.delete(player.id);
+  },
+
+  leave(playerId) {
+    state.delete(playerId);
   },
 };

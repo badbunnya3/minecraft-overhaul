@@ -1,5 +1,5 @@
 import { WET } from "../config.js";
-import { season } from "../core/season.js";
+import { season } from "../core/calendar.js";
 import { requestSlow } from "../core/movement.js";
 import { setStatus } from "../core/hud.js";
 import { inWater, inRain, isOnFire, nearCampfire } from "../core/environment.js";

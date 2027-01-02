@@ -1,5 +1,5 @@
 // Environment checks shared by all features
-import { world } from "@minecraft/server";
+import { world, system } from "@minecraft/server";
 
 const DRY_BIOMES = /desert|savanna|badlands|mesa|snowy|frozen|ice|grove|jagged/;
 
@@ -36,7 +36,20 @@ export function isOnFire(player) {
   return !!player.getComponent("minecraft:onfire");
 }
 
+const campfires = new Map(); // playerId -> { tick, found }
+
+export const forgetEnvironment = (playerId) => campfires.delete(playerId);
+
+// Scanning blocks is expensive, so the result is reused for 1 second
 export function nearCampfire(player, r) {
+  const cached = campfires.get(player.id);
+  if (cached && system.currentTick - cached.tick < 20) return cached.found;
+  const found = findCampfire(player, r);
+  campfires.set(player.id, { tick: system.currentTick, found });
+  return found;
+}
+
+function findCampfire(player, r) {
   const { x, y, z } = player.location;
   for (let dx = -r; dx <= r; dx++)
     for (let dy = -1; dy <= 2; dy++)

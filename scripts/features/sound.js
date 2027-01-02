@@ -1,10 +1,10 @@
 import { world, system } from "@minecraft/server";
 import { SOUND } from "../config.js";
+import { isCreativeOrSpectator } from "../core/player.js";
 
-const alerted = new Map(); // mobId -> { mob, pos, until }
+const alerted = new Map(); // mobId -> { mob, pos, until, sees, nextLook }
+const lastStep = new Map(); // playerId -> tick of the last movement noise
 const OPENABLE = /chest|barrel|shulker_box|door|fence_gate/;
-
-const isSilent = (player) => ["creative", "spectator"].includes(String(player.getGameMode()).toLowerCase());
 
 function makeNoise(dimension, pos, range) {
   const until = system.currentTick + SOUND.memorySeconds * 20;
@@ -16,7 +16,7 @@ function makeNoise(dimension, pos, range) {
 function canSeePlayer(mob) {
   const players = mob.dimension.getPlayers({ location: mob.location, maxDistance: SOUND.sightRange });
   return players.some((p) => {
-    if (isSilent(p)) return false;
+    if (isCreativeOrSpectator(p)) return false;
     const a = mob.getHeadLocation();
     const b = p.getHeadLocation();
     const d = { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z };
@@ -54,7 +54,14 @@ system.runInterval(() => {
   for (const [id, a] of alerted) {
     try {
       if (!a.mob.isValid || system.currentTick > a.until) alerted.delete(id);
-      else if (!canSeePlayer(a.mob) && !steer(a.mob, a.pos)) alerted.delete(id);
+      else {
+        // raycasts are expensive: look for players twice a second
+        if (system.currentTick >= (a.nextLook ?? 0)) {
+          a.sees = canSeePlayer(a.mob);
+          a.nextLook = system.currentTick + 10;
+        }
+        if (!a.sees && !steer(a.mob, a.pos)) alerted.delete(id);
+      }
     } catch {
       alerted.delete(id); // e.g. unloaded chunk
     }
@@ -62,7 +69,7 @@ system.runInterval(() => {
 }, 1);
 
 export function playerNoise(player, pos, range) {
-  if (!isSilent(player)) makeNoise(player.dimension, pos, range);
+  if (!isCreativeOrSpectator(player)) makeNoise(player.dimension, pos, range);
 }
 
 world.afterEvents.playerBreakBlock.subscribe((e) => playerNoise(e.player, e.block.location, SOUND.range.block));
@@ -83,10 +90,14 @@ export default {
   id: "sound",
 
   update(player) {
+    if (system.currentTick - (lastStep.get(player.id) ?? -20) < 20) return;
     const v = player.getVelocity();
     if (player.isSneaking || Math.hypot(v.x, v.z) < 0.05) return;
+    lastStep.set(player.id, system.currentTick);
     playerNoise(player, player.location, player.isSprinting ? SOUND.range.sprint : SOUND.range.walk);
   },
 
-  reset() {},
+  leave(playerId) {
+    lastStep.delete(playerId);
+  },
 };

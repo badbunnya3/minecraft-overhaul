@@ -1,6 +1,7 @@
 import { world, system } from "@minecraft/server";
 import { TICK_STEP } from "./config.js";
 import { render, forget } from "./core/hud.js";
+import { forgetEnvironment } from "./core/environment.js";
 import wet from "./features/wet.js";
 import sprain from "./features/sprain.js";
 import food from "./features/food.js";
@@ -35,7 +36,7 @@ system.runInterval(() => {
       safe("movement", () => applyMovement(player));
       continue;
     }
-    for (const f of features) safe(f.id, () => f.update(player, TICK_STEP / 20));
+    for (const f of features) if (f.update) safe(f.id, () => f.update(player, TICK_STEP / 20));
     safe("movement", () => {
       commitSlow(player);
       applyMovement(player);
@@ -47,7 +48,7 @@ system.runInterval(() => {
 world.afterEvents.entityDie.subscribe((e) => {
   const player = e.deadEntity;
   if (player.typeId !== "minecraft:player") return;
-  for (const f of features) safe(f.id, () => f.reset(player));
+  for (const f of features) if (f.reset) safe(f.id, () => f.reset(player));
   clearMovement(player.id);
   safe("hud", () => render(player, order));
 });
@@ -55,4 +56,6 @@ world.afterEvents.entityDie.subscribe((e) => {
 world.afterEvents.playerLeave.subscribe((e) => {
   forget(e.playerId);
   clearMovement(e.playerId);
+  forgetEnvironment(e.playerId);
+  for (const f of features) if (f.leave) safe(f.id, () => f.leave(e.playerId));
 });

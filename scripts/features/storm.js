@@ -1,6 +1,7 @@
 import { system, EquipmentSlot } from "@minecraft/server";
 import { STORM } from "../config.js";
 import { inStorm } from "../core/environment.js";
+import { isCreativeOrSpectator } from "../core/player.js";
 
 const SLOTS = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet];
 const state = new Map(); // playerId -> { ticks, warn }
@@ -13,8 +14,7 @@ function strikeChance(player) {
   }, 0);
 }
 
-const isSafeMode = (player) => ["creative", "spectator"].includes(String(player.getGameMode()).toLowerCase());
-const atRisk = (player) => !isSafeMode(player) && strikeChance(player) > 0 && inStorm(player);
+const atRisk = (player) => !isCreativeOrSpectator(player) && strikeChance(player) > 0 && inStorm(player);
 
 function firesAround(dimension, center) {
   const found = [];
@@ -44,8 +44,8 @@ function strike(player) {
     } catch (err) {
       console.warn("[storm] " + err);
     }
-    if (++runs >= 40) system.clearRun(id);
-  }, 1);
+    if (++runs >= 10) system.clearRun(id);
+  }, 4);
 }
 
 function warn(player) {
@@ -77,9 +77,11 @@ export default {
     if (atRisk(player) && Math.random() < strikeChance(player)) s.warn = STORM.warnSeconds * 20;
   },
 
-  update() {},
-
   reset(player) {
     state.delete(player.id);
+  },
+
+  leave(playerId) {
+    state.delete(playerId);
   },
 };

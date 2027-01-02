@@ -2,6 +2,7 @@
 import { world, system, EquipmentSlot } from "@minecraft/server";
 import { TREE, SOUND } from "../config.js";
 import { playerNoise } from "./sound.js";
+import { isCreativeOrSpectator } from "../core/player.js";
 
 const LOG = /^minecraft:(?!stripped_).+_(log|stem)$/;
 const CROWN = /leaves|wart_block$/;
@@ -56,7 +57,7 @@ function fell(player, dimension, typeId, logs) {
 world.beforeEvents.playerBreakBlock.subscribe((e) => {
   const { player, block, itemStack } = e;
   if (e.cancel || !LOG.test(block.typeId) || !itemStack?.typeId.endsWith("_axe")) return;
-  if (player.isSneaking || String(player.getGameMode()).toLowerCase() === "creative") return;
+  if (player.isSneaking || isCreativeOrSpectator(player)) return;
 
   const logs = findTree(block);
   if (!logs) return;
@@ -85,9 +86,11 @@ world.beforeEvents.playerBreakBlock.subscribe((e) => {
 export default {
   id: "treefell",
 
-  update() {},
-
   reset(player) {
     progress.delete(player.id);
+  },
+
+  leave(playerId) {
+    progress.delete(playerId);
   },
 };

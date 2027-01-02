@@ -1,9 +1,10 @@
 // Season messages, weather and crop growth
 import { world, system, WeatherType } from "@minecraft/server";
 import { SEASON } from "../config.js";
-import { season, seasonName } from "../core/season.js";
+import { season, seasonName } from "../core/calendar.js";
 
-const crops = new Map(); // block key -> last seen growth
+const crops = new Map(); // block key -> { growth, pass }
+let pass = 0;
 const keyOf = (dimension, p) => `${dimension.id}:${p.x},${p.y},${p.z}`;
 let scanning = false;
 
@@ -72,7 +73,9 @@ function updateCrop(block) {
   }
   const { boost, stall } = season();
   let growth = block.permutation.getState("growth");
-  const last = crops.get(key);
+  const seen = crops.get(key);
+  if (seen?.pass === pass) return; // already handled for another nearby player
+  const last = seen?.growth;
 
   if (last !== undefined && growth > last && Math.random() < stall) growth = last;
   else if (growth < 7 && Math.random() < boost) growth++;
@@ -80,12 +83,13 @@ function updateCrop(block) {
   if (growth !== block.permutation.getState("growth")) {
     block.setPermutation(block.permutation.withState("growth", growth));
   }
-  crops.set(key, growth);
+  crops.set(key, { growth, pass });
 }
 
 // Spread over several ticks so the game does not stutter
 function* scanCrops() {
   const r = SEASON.cropRadius;
+  pass++;
   for (const player of world.getAllPlayers()) {
     try {
       const { dimension } = player;
@@ -103,6 +107,8 @@ function* scanCrops() {
       console.warn("[season] " + err); // player left or chunk unloaded
     }
   }
+  // forget crops that were out of range, so old values are never restored
+  for (const [key, crop] of crops) if (crop.pass !== pass) crops.delete(key);
   scanning = false;
 }
 
@@ -126,6 +132,4 @@ world.afterEvents.playerInteractWithBlock.subscribe((e) => {
 
 export default {
   id: "season",
-  update() {},
-  reset() {},
 };

@@ -40,6 +40,10 @@ export default {
     setStatus(player, this.id, tired ? "Tired" : "");
   },
 
+  leave(playerId) {
+    beds.delete(playerId);
+  },
+
   reset(player) {
     beds.delete(player.id);
     restart(player);

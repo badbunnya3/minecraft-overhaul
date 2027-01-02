@@ -67,6 +67,10 @@ export default {
     setStatus(player, this.id, text);
   },
 
+  leave(playerId) {
+    track.delete(playerId);
+  },
+
   reset(player) {
     track.delete(player.id);
     player.setDynamicProperty(KEY, 0);

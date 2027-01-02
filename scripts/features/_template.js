@@ -11,6 +11,8 @@ export default {
 
   // (optional) tick(player) {} for checks needed every tick
 
+  // (optional) leave(playerId) {} to free data kept for a player who left
+
   // Called when the player dies
   reset(player) {
     setStatus(player, this.id, "");

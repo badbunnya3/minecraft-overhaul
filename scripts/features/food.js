@@ -1,6 +1,6 @@
 import { world } from "@minecraft/server";
 import { FOOD } from "../config.js";
-import { season } from "../core/season.js";
+import { season } from "../core/calendar.js";
 
 const TAG = /Expires: Day (\d+)/;
 const SCAN_EVERY = 5; // scan inventory every 5 updates (1s)
@@ -46,6 +46,8 @@ function stamp(container) {
 
 // Food inside chests, barrels, etc. is stamped when a player opens them
 world.afterEvents.playerInteractWithBlock.subscribe((e) => {
+  // a stamped item in a furnace output would block newly cooked food from stacking
+  if (/furnace|smoker/.test(e.block.typeId)) return;
   const container = e.block.getComponent("minecraft:inventory")?.container;
   if (container) stamp(container);
 });
@@ -68,5 +70,7 @@ export default {
     if (container) stamp(container);
   },
 
-  reset() {},
+  leave(playerId) {
+    counters.delete(playerId);
+  },
 };
