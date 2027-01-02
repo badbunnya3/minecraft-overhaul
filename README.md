@@ -2,7 +2,7 @@
 
 Minecraft Overhaul makes survival in Bedrock tougher and more realistic. The world reacts to what you do, so every fall, storm and sleepless night matters.
 
-> **Work in progress.** Features and balance may change. Made for Minecraft Bedrock 26.0+
+> **Work in progress.** Features and balance may change. Made for Minecraft Bedrock 26.1+
 
 Active conditions (Wet, Sprain, Tired) appear in the action bar above the hotbar.
 
