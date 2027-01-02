@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Dependencies (editor type definitions)
+node_modules/
+
+# Build output
+*.mcaddon
+*.mcpack
+*.zip
+dist/
+
+# Logs
+*.log
